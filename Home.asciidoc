@@ -1,0 +1,33 @@
+# Petly
+
+## Application description
+
+Petly is a SPA-type web application developed with Vue.js 3 that allows users to consult detailed information about different pets in order to make responsible decisions when adopting.
+
+The application allows:
+
+- Visualize pets and their characteristics.
+
+- Filter information by criteria such as size or type.
+
+- Analyze statistics using graphs.
+
+- Manage information from an administrator role.
+
+## Team members
+
+- Camila Vélez García
+
+- Alejandro Arteaga Herrera
+
+- Alejandra Suárez Sepúlveda
+
+## Project documentation
+
+- The [Backlog](https://github.com/users/AlejandraS15/projects/7) contains the pages defined for the project, each containing the acceptance criteria and the member of the team responsible for that page.
+
+- [Deliverable](./Deliverable-1)
+
+- [Programming Style Guide](./Programming-Style-Guide)
+
+- [Programming Rules](./Programming-Rules)
