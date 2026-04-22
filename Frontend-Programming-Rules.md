@@ -67,12 +67,13 @@
 8. Functions  
 9. Watchers  
 
-
-## Components
-- All component files must include the suffix `Component`.
-
 ### Additional rules:
 - Do not define reusable code inside views; use utilities instead.
 - Do not call a store directly from a view.
 - Use the layout defined in `App.vue`, except for views that don't require it.
 - Watcher parameters must use the prefix `old` and `new` + variable name (camelCase).
+
+## Components
+- All component files must include the suffix `Component`.
+
+
