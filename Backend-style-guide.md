@@ -16,9 +16,8 @@ Before running the following commands, make sure you are inside the `/frontend` 
 cd backend
 ```
 
-**Apply Formatting and Linting**
 
-Run these commands before each commit:
+**Run these commands before each commit:**
 
 ### Prettier
 ```bash
