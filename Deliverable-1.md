@@ -2,7 +2,7 @@
 <img width="300" height="300" alt="LOGO" src="https://github.com/user-attachments/assets/3adae5ff-c597-43e4-a017-8165d673a45d" />
 
 ---
-# 2.Verbal model
+# 2. Verbal model
 
 ## 2.1 Project description
 
