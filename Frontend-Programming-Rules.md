@@ -4,17 +4,14 @@
 - Files should be named in **PascalCase** unless specified otherwise.
 - Variables and functions must use **camelCase**.
 
----
 
 ## File Headers
 - Include your name in the header of every file you modify as authorship validation.
 
----
 
 ## Functions
 - Static functions must not include the `public` keyword.
 
----
 
 ## Typing
 - Type all functions (parameters and return type).
@@ -22,7 +19,6 @@
 - Do not type local variables if TypeScript can infer their type.
 - Reusable types must be defined in the `src/types` directory.
 
----
 
 ## Imports
 - External imports go first.
@@ -30,36 +26,30 @@
 - Add a comment before each block to indicate whether they are external or internal.
 - Organize imports alphabetically.
 
----
 
 ## Exports
 - Do not use the `default` keyword in exports.
 
----
 
 ## Routes
 - Associate a view with each route.
 - Do not include logic inside the routes file.
 - Maintain a consistent structure across all routes.
 
----
 
 ## Seeders
 - Seeder files must be named using **camelCase**.
 
----
 
 ## Services
 - Use services as a bridge between the store and the view.
 - Use DTOs to update the store when creating or modifying records.
 
----
 
 ## Stores
 - Use **Pinia** for state management.
 - Store data in local storage.
 
----
 
 ## Views
 - Each view must be a **Single File Component (SFC)**.
@@ -77,7 +67,6 @@
 8. Functions  
 9. Watchers  
 
----
 
 ## Components
 - All component files must include the suffix `Component`.
