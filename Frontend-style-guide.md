@@ -1,5 +1,3 @@
-# Code Style Guide
-
 The style guide for this project is based on the standards enforced by **Prettier** and **ESLint**.
 
 ## Tools Used
