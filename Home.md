@@ -28,7 +28,7 @@ The application allows:
 
 - [Deliverable 1](./Deliverable-1)
 - [Deliverable 2](./Deliverable-2)
-
+- [Frontend Style Guide](./Frontend-Style-Guide)
 - [Frontend Programming Rules](./Frontend-Programming-Rules)
-
-- [Programming Rules](./Programming-Rules)
+- [Backend Style Guide](./Backend-Style-Guide)
+- [Backend Programming Rules](./Backend-Programming-Rules)
