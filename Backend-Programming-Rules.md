@@ -1,92 +1,78 @@
 # General Rules
 
 ## Case and Naming
-
-- Folders in the `src/` path use plural names and group files by domain (`aircrafts`, `airlines`, `users`, `manufacturers`, `auth`).
-- DTO file names use kebab-case with NestJS suffixes.
-- Classes, interfaces, and type aliases use PascalCase.
-- Variables and functions use camelCase.
+- PascalCase applies to classes, interfaces, and type aliases.
+- camelCase applies to variables and functions.
 
 ## Imports
-
-- External imports go first.
-- Internal imports go after external imports.
-- Keep one blank line between import blocks.
-- Add import block comments:
+- Place external imports before internal ones.
+- Separate import blocks with a single blank line.
+- Label each block with a comment:
   - `// External imports`
   - `// Internal imports`
-- Prefer type-only imports when importing only types.
+- Use type-only imports whenever only types are being imported.
 
 ## Typing
-
-- Type all function parameters and return types explicitly.
-- Use `Promise` return types for async controller and service methods.
-- Put reusable domain unions and aliases in `src/types`.
-- Put shared interfaces in `src/interfaces`.
+- Always declare parameter types and return types on functions explicitly.
+- Async controller and service methods must return `Promise` types.
+- Store reusable domain unions and aliases under `src/types`.
+- Store shared interfaces under `src/interfaces`.
 
 ## Project Structure
-
-- Follow a feature-based module structure (based on the classes of the class diagram).
-- Each feature should contain:
+- Organize code around a feature-based module structure (driven by the class diagram).
+- Every feature module must include:
   - module
   - controller
   - service
   - dto
   - entities
-- Register feature modules in `AppModule`.
+- All feature modules must be registered in `AppModule`.
 
 ## Bootstrap and Global Config
-
-- Keep the global API prefix as `api`.
-- Configure CORS explicitly with allowed IP origins.
-- Use `ValidationPipe` globally with:
+- The global API prefix must remain `api`.
+- CORS must be explicitly configured with a list of allowed IP origins.
+- Apply `ValidationPipe` globally using:
   - `whitelist: true`
   - `forbidNonWhitelisted: true`
   - `transform: true`
 
 ## Controllers
-
-- Keep controllers thin: route mapping and request/response orchestration only.
-- Do not place domain/business logic in controllers.
-- Use Nest decorators consistently: `@Controller`, `@Get`, `@Post`, `@Patch`, `@Delete`, `@Param`, `@Body`.
-- Delegate all business work to the corresponding service.
-- Keep explicit response types in method signatures.
-- Apply guards at controller or route level for protected endpoints.
+- Controllers handle only routing and request/response coordination — nothing more.
+- Business and domain logic must not live in controllers.
+- Rely on standard Nest decorators: `@Controller`, `@Get`, `@Post`, `@Patch`, `@Delete`, `@Param`, `@Body`.
+- All business work must be handed off to the corresponding service.
+- Method signatures must declare their response types explicitly.
+- Protect endpoints by attaching guards at the controller or route level.
 
 ## Services
-
-- Place business rules and validations in services.
-- Use constructor injection for dependencies.
-- Use TypeORM repositories via `@InjectRepository` in services.
-- Validate entity existence before update/remove operations.
-- Throw Nest HTTP exceptions when business rules fail (`NotFoundException`, `ConflictException`, `UnauthorizedException`, `BadRequestException`).
-- Keep private helper methods for repeated lookup logic.
+- Business rules and validations belong in the service layer.
+- Inject dependencies through the constructor.
+- Access TypeORM repositories using `@InjectRepository` inside services.
+- Confirm an entity exists before attempting update or remove operations.
+- Raise Nest HTTP exceptions when business rules are violated (`NotFoundException`, `ConflictException`, `UnauthorizedException`, `BadRequestException`).
+- Extract repeated lookup logic into private helper methods.
 
 ## DTOs and Validation
-
-- Use class-based DTOs for all input contracts.
-- Validate DTO fields with `class-validator` decorators.
-- Use `class-transformer` `@Type` for runtime conversion (for example `Date` and `Number`).
-- Keep update DTOs as `PartialType(createDto)`.
+- All input contracts must be defined as class-based DTOs.
+- Apply `class-validator` decorators to enforce field-level validation.
+- Use `class-transformer`'s `@Type` to handle runtime type conversion (e.g. `Date`, `Number`).
+- Derive update DTOs from their create counterpart using `PartialType(createDto)`.
 
 ## Entities and Persistence
-
-- Use TypeORM decorators for all entities and columns.
-- Use UUID primary keys with `@PrimaryGeneratedColumn('uuid')`.
-- Define explicit column constraints (`length`, `unique`, `nullable`, `type`).
-- Include `createdAt` and `updatedAt` timestamps with TypeORM date decorators.
-- Define relationships explicitly (`ManyToOne`, `OneToMany`, `JoinColumn`) and keep relation typing strict.
+- Decorate all entities and columns with TypeORM decorators.
+- Primary keys must be UUIDs generated via `@PrimaryGeneratedColumn('uuid')`.
+- Specify column constraints explicitly (`length`, `unique`, `nullable`, `type`).
+- Add `createdAt` and `updatedAt` fields using TypeORM's timestamp decorators.
+- Declare relationships explicitly (`ManyToOne`, `OneToMany`, `JoinColumn`) with strict typing.
 
 ## Authentication and Authorization
-
-- Keep auth behavior inside the `auth` module (controller, service, guard, constants, DTOs).
-- Use JWT via `JwtModule` and `JwtService`.
-- Keep token extraction in guard helpers (Bearer token from `Authorization` header).
-- Attach validated JWT payload to request user in the guard.
-- Keep protected routes behind `AuthGuard`.
+- All auth logic must stay within the `auth` module (controller, service, guard, constants, DTOs).
+- Handle JWT functionality through `JwtModule` and `JwtService`.
+- Extract Bearer tokens from the `Authorization` header inside guard helpers.
+- Store the validated JWT payload on the request's user property within the guard.
+- All protected routes must be covered by `AuthGuard`.
 
 ## Error Handling
-
-- Prefer framework exceptions over manual error responses.
-- Use clear and domain-specific error messages.
-- Fail fast on invalid references (for example missing related entities).
+- Use framework-provided exceptions instead of crafting manual error responses.
+- Error messages should be descriptive and tied to the domain context.
+- Reject invalid or missing entity references immediately rather than allowing execution to continue.
