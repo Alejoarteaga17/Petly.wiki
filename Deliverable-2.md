@@ -1,5 +1,5 @@
 # 1. Class Diagram
-
+<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/cc604204-ec2c-4933-9c94-4033246f50f8" />
 
 ---
 # 2. Architectural diagrams
