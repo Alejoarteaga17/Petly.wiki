@@ -1,7 +1,6 @@
 # 1. Class Diagram
-<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/cc604204-ec2c-4933-9c94-4033246f50f8" />
+<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/999ef4ef-c97a-4f92-a264-ab1dc95e43ba" />
 
----
 # 2. Architectural diagrams
 ## 2.1 General architecture diagram
 <img width="600" height="800" alt="WhatsApp Image 2026-04-27 at 18 04 02" src="https://github.com/user-attachments/assets/d609c6fe-3007-4664-a3f5-5ff37578d4b4" />
